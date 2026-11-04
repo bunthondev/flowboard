@@ -7038,7 +7038,11 @@ body:has(.app-container) {
    ========================================================================== */
 
 :root {
-    --topbar-h: 56px;
+    --topbar-h: 48px;
+    /* gap between the floating bar and the window edges */
+    --topbar-inset: 12px;
+    /* where the bar ends: floating panels below it start from here */
+    --topbar-bottom: calc(var(--topbar-inset) + var(--topbar-h));
     --chrome-bg: #ffffff;
     --chrome-border: #e5e7eb;
     --chrome-hover: #f1f5f9;
@@ -7046,28 +7050,34 @@ body:has(.app-container) {
         0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -4px rgba(15, 23, 42, 0.1);
 }
 
-/* --- Top app bar ------------------------------------------------------- */
+/* --- Top app bar: floats over the board, compact and translucent ------ */
 .board-topbar {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: var(--topbar-inset);
+    left: var(--topbar-inset);
+    right: var(--topbar-inset);
     z-index: 60;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     height: var(--topbar-h);
-    padding: 0 12px 0 16px;
-    background: var(--chrome-bg);
-    border-bottom: 1px solid var(--chrome-border);
+    padding: 0 8px 0 14px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 24px -8px rgba(15, 23, 42, 0.14);
     pointer-events: auto;
 }
 
 .topbar-section {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
 }
 
@@ -7075,97 +7085,126 @@ body:has(.app-container) {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 1px;
     min-width: 0;
 }
 
 .topbar-divider {
     flex-shrink: 0;
     width: 1px;
-    height: 20px;
+    height: 16px;
     margin: 0 6px;
-    background: var(--chrome-border);
+    background: rgba(15, 23, 42, 0.1);
 }
 
+/* Brand, then a "/" so the board name reads as a breadcrumb: Flowboard / Board 1 */
 .topbar-brand {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     flex-shrink: 0;
-    height: 24px;
-    padding-right: 16px;
-    margin-right: 6px;
-    border-right: 1px solid var(--chrome-border);
     user-select: none;
+}
+
+.topbar-brand::after {
+    content: '/';
+    margin: 0 2px 0 6px;
+    font-size: 15px;
+    font-weight: 300;
+    color: #cbd5e1;
 }
 
 .topbar-logo {
     display: grid;
-    grid-template-columns: repeat(3, 6px);
-    gap: 3px;
+    grid-template-columns: repeat(3, 5px);
+    gap: 2.5px;
 }
 
 .topbar-logo .brand-dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
 }
 
 .topbar-brand-name {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: 13.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
     color: #0f172a;
 }
 
 .topbar-saved-dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: #10b981;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
 }
 
-/* Buttons in the bar: quiet until hovered */
+/* Buttons: ghost, compact, grey until hovered */
 .board-topbar .island-action-btn,
 .topbar-board-btn {
-    height: 34px;
-    padding: 0 11px;
-    gap: 7px;
-    font-size: 13px;
+    height: 30px;
+    padding: 0 9px;
+    gap: 6px;
+    font-size: 12.5px;
     font-weight: 500;
-    color: #334155;
+    letter-spacing: -0.005em;
+    color: #475569;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 7px;
+    transition:
+        background-color 0.12s ease,
+        color 0.12s ease;
 }
 
 .board-topbar .island-action-btn:hover,
 .board-topbar .island-action-btn.active,
 .topbar-board-btn:hover,
 .topbar-board-btn.active {
-    background: var(--chrome-hover);
+    background: rgba(15, 23, 42, 0.05);
     color: #0f172a;
     border-color: transparent;
     transform: none;
 }
 
+.board-topbar .island-action-btn svg,
 .board-topbar .island-btn-icon {
     color: #64748b;
 }
 
+.board-topbar .island-action-btn:hover svg {
+    color: #0f172a;
+}
+
 .board-topbar .island-icon-btn {
-    width: 34px;
-    height: 34px;
-    color: #475569;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    color: #64748b;
 }
 
 .board-topbar .island-icon-btn:hover:not(:disabled) {
-    background: var(--chrome-hover);
+    background: rgba(15, 23, 42, 0.05);
+    color: #0f172a;
 }
 
+.board-topbar .island-icon-btn:disabled {
+    opacity: 0.3;
+}
+
+.board-topbar .island-icon-btn.btn-danger:hover {
+    background: #fef2f2;
+    border-color: transparent;
+    color: #dc2626;
+}
+
+/* Board name: the current page title of the breadcrumb */
 .topbar-board-btn {
     display: inline-flex;
     align-items: center;
     font-family: inherit;
+    font-size: 13.5px;
     font-weight: 600;
     color: #0f172a;
     cursor: pointer;
@@ -7173,40 +7212,61 @@ body:has(.app-container) {
 }
 
 .topbar-board-btn .boards-current-name {
-    max-width: 200px;
+    max-width: 220px;
+}
+
+.topbar-board-btn .boards-count {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748b;
+    background: rgba(15, 23, 42, 0.06);
+    padding: 1px 6px;
 }
 
 .topbar-board-btn svg {
-    color: #64748b;
+    color: #94a3b8;
 }
 
-/* Export: outlined secondary; Share: the one primary action */
+/* Export: ghost like the rest; Share: the single filled action */
+.board-topbar .export-pill-btn,
+.board-topbar .export-pill-btn:hover,
+.board-topbar .export-pill-btn.active {
+    border-color: transparent;
+}
+
 .board-topbar .export-pill-btn {
-    background: #ffffff;
-    border-color: var(--chrome-border);
-    color: #0f172a;
+    background: transparent;
+    color: #475569;
 }
 
 .board-topbar .export-pill-btn:hover,
 .board-topbar .export-pill-btn.active {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.05);
     color: #0f172a;
 }
 
 .board-topbar .topbar-share-btn {
-    margin-left: 4px;
-    background: var(--primary);
+    margin: 0 4px 0 6px;
+    padding: 0 12px;
+    background: #0f172a;
     color: #ffffff;
     font-weight: 600;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.board-topbar .topbar-share-btn svg,
 .board-topbar .topbar-share-btn .island-btn-icon {
     color: #ffffff;
 }
 
 .board-topbar .topbar-share-btn:hover {
-    background: var(--primary-hover);
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.board-topbar .topbar-share-btn:hover svg {
     color: #ffffff;
 }
 
@@ -7220,14 +7280,15 @@ body:has(.app-container) {
 
 .board-topbar .boards-menu,
 .board-topbar .export-menu-dropdown {
+    top: calc(100% + 10px);
     background: #ffffff;
     border-color: var(--chrome-border);
 }
 
 /* --- Left tool rail ----------------------------------------------------- */
 .floating-tools-card {
-    top: calc(50% + var(--topbar-h) / 2);
-    left: 12px;
+    top: calc(50% + var(--topbar-bottom) / 2);
+    left: var(--topbar-inset);
     transform: translateY(-50%);
     flex-direction: column;
     gap: 2px;
@@ -7343,7 +7404,7 @@ body:has(.app-container) {
 
 /* --- Style bar (under the top bar) and selection bar (bottom) ---------- */
 .floating-style-card {
-    top: calc(var(--topbar-h) + 12px);
+    top: calc(var(--topbar-bottom) + 10px);
     height: 44px;
     padding: 3px 8px;
     background: var(--chrome-bg);
@@ -7361,8 +7422,8 @@ body:has(.app-container) {
 
 /* --- Zoom dock ---------------------------------------------------------- */
 .bottom-nav-controls {
-    right: 16px;
-    bottom: 16px;
+    right: var(--topbar-inset);
+    bottom: var(--topbar-inset);
     gap: 2px;
     padding: 4px;
     background: var(--chrome-bg);
@@ -7389,7 +7450,7 @@ body:has(.app-container) {
 }
 
 .flow-text-drawer {
-    top: calc(var(--topbar-h) + 12px);
+    top: calc(var(--topbar-bottom) + 10px);
 }
 
 /* --- Narrower screens ------------------------------------------------- */
@@ -7399,14 +7460,15 @@ body:has(.app-container) {
         display: none;
     }
     .board-topbar .island-action-btn {
-        padding: 0 9px;
+        padding: 0 8px;
     }
 }
 
 @media (max-width: 760px) {
     /* Phones: the bar wraps into two rows (board on top, actions below) */
     :root {
-        --topbar-h: 96px;
+        --topbar-h: 88px;
+        --topbar-inset: 8px;
     }
     .board-topbar {
         flex-wrap: wrap;
@@ -7415,22 +7477,18 @@ body:has(.app-container) {
         padding: 0 8px;
     }
     .topbar-section {
-        height: 48px;
+        height: 44px;
     }
     .topbar-section:last-child {
         width: 100%;
         justify-content: space-between;
-        border-top: 1px solid var(--chrome-border);
+        border-top: 1px solid rgba(15, 23, 42, 0.07);
     }
     .topbar-brand-name,
     .topbar-saved-dot,
     .boards-count,
     .board-topbar .island-action-btn > span {
         display: none;
-    }
-    .topbar-brand {
-        padding-right: 10px;
-        margin-right: 0;
     }
     .topbar-board-btn .boards-current-name {
         max-width: 120px;
@@ -7439,6 +7497,7 @@ body:has(.app-container) {
         margin: 0 2px;
     }
     .board-topbar .topbar-share-btn {
-        margin-left: 0;
+        margin: 0;
+        padding: 0 9px;
     }
 }
