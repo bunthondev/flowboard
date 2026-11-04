@@ -1,4 +1,8 @@
-import type { Point, ConnectorAttachment } from '../../types/board';
+import type {
+    BoardElement,
+    Point,
+    ConnectorAttachment,
+} from '../../types/board';
 
 export interface MovingElementSnapshot {
     x?: number;
@@ -45,6 +49,15 @@ export interface ResizingShape {
     handle: 'tl' | 'tr' | 'bl' | 'br';
     startBounds: { x: number; y: number; width: number; height: number };
     startPoint: Point;
+}
+
+/** Dragging a corner of a multi-selection: scales every selected element */
+export interface ResizingSelection {
+    handle: 'tl' | 'tr' | 'bl' | 'br';
+    startBox: { minX: number; minY: number; maxX: number; maxY: number };
+    startPoint: Point;
+    /** The selected (unlocked) elements as they were when the drag started */
+    originals: Map<string, BoardElement>;
 }
 
 export interface DraggingConnectorHandle {

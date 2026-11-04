@@ -33,7 +33,14 @@ import { HIGHLIGHTER_COLOR } from '../../utils/constants';
 import {
     alignArrowWithShift,
     calculateDragAlignmentAndGuides,
+    getSelectionBounds,
 } from '../../utils/alignment';
+import {
+    cornerScale,
+    oppositeCorner,
+    scaleElement,
+    SELECTION_PAD,
+} from '../../utils/scaleSelection';
 import type { AlignmentGuide } from '../../utils/alignment';
 import { newId } from '../../utils/id';
 import { eraseAtPoint, findElementAtPoint } from './hitTest';
@@ -45,6 +52,7 @@ import type {
     BranchDraft,
     AnchorHintState,
     ResizingShape,
+    ResizingSelection,
     DraggingConnectorHandle,
     ArrowShiftAngle,
 } from './types';
@@ -118,6 +126,8 @@ export const useCanvasPointer = ({
         null,
     );
     const [shapeDraft, setShapeDraft] = useState<DragBox | null>(null);
+    const [resizingSelection, setResizingSelection] =
+        useState<ResizingSelection | null>(null);
     const [resizingShape, setResizingShape] = useState<ResizingShape | null>(
         null,
     );
@@ -290,6 +300,57 @@ export const useCanvasPointer = ({
             setShapeDraft({ start: worldPt, current: worldPt });
             updateSelected([]);
         } else if (activeTool === 'select') {
+            // 0. A corner of a multi-selection: scale everything selected
+            if (selectedIds.length > 1) {
+                const selected = elements.filter((el) =>
+                    selectedIds.includes(el.id),
+                );
+                const box = getSelectionBounds(selected);
+                const movable = selected.filter((el) => !el.locked);
+                if (box && movable.length > 0) {
+                    const pad = SELECTION_PAD;
+                    const corners = [
+                        {
+                            handle: 'tl' as const,
+                            x: box.minX - pad,
+                            y: box.minY - pad,
+                        },
+                        {
+                            handle: 'tr' as const,
+                            x: box.maxX + pad,
+                            y: box.minY - pad,
+                        },
+                        {
+                            handle: 'bl' as const,
+                            x: box.minX - pad,
+                            y: box.maxY + pad,
+                        },
+                        {
+                            handle: 'br' as const,
+                            x: box.maxX + pad,
+                            y: box.maxY + pad,
+                        },
+                    ];
+                    const reach = Math.max(8, 12 / viewTransform.scale);
+                    const hit = corners.find(
+                        (c) =>
+                            Math.abs(worldPt.x - c.x) <= reach &&
+                            Math.abs(worldPt.y - c.y) <= reach,
+                    );
+                    if (hit) {
+                        setResizingSelection({
+                            handle: hit.handle,
+                            startBox: box,
+                            startPoint: worldPt,
+                            originals: new Map(
+                                movable.map((el) => [el.id, el]),
+                            ),
+                        });
+                        return;
+                    }
+                }
+            }
+
             // 1. Check if user clicked on a resize handle of a selected artboard, shape, or connector
             for (const selId of selectedIds) {
                 const selBoard = elements.find(
@@ -566,6 +627,27 @@ export const useCanvasPointer = ({
                         };
                     }
                     return el;
+                }),
+            );
+            return;
+        }
+
+        if (resizingSelection) {
+            const { startBox, handle, startPoint, originals } =
+                resizingSelection;
+            const scale = cornerScale(
+                startBox,
+                handle,
+                worldPt.x - startPoint.x,
+                worldPt.y - startPoint.y,
+            );
+            const anchor = oppositeCorner(startBox, handle);
+            applyLive(
+                elements.map((el) => {
+                    const original = originals.get(el.id);
+                    return original
+                        ? scaleElement(original, anchor, scale)
+                        : el;
                 }),
             );
             return;
@@ -995,6 +1077,12 @@ export const useCanvasPointer = ({
             return;
         }
 
+        if (resizingSelection) {
+            setResizingSelection(null);
+            setIsPointerDown(false);
+            return;
+        }
+
         if (resizingShape) {
             setResizingShape(null);
             setIsPointerDown(false);
@@ -1215,6 +1303,7 @@ export const useCanvasPointer = ({
         artboardDraft,
         shapeDraft,
         draggingConnectorHandle,
+        resizingSelection,
         activeGuides,
         arrowShiftAngle,
         movementAxisLock,
