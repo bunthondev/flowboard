@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Cloud, HardDrive, LogIn, UserRound } from 'lucide-react';
+import { Cloud, HardDrive, LogIn, Shapes, UserRound } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useAccountSync } from '../../hooks/useAccountSync';
 import {
@@ -12,6 +12,7 @@ import {
 import { syncAttachments } from '../../utils/attachments';
 import { backToBoard, navigate, SECTION_PATHS } from '../../utils/route';
 import { AuthDialog } from '../AuthDialog';
+import { HeaderLeftIsland } from '../toolbar/HeaderLeftIsland';
 import { WORKSPACE_SECTIONS, type WorkspaceSection } from './sections';
 import { NotesView } from './NotesView';
 import { TasksView } from './TasksView';
@@ -64,17 +65,30 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({ section }) => {
             {/* "Tasks · Project name - Flowboard" (the app name is appended by createInertiaApp) */}
             <Head title={`${label} · ${project.name || 'Untitled project'}`} />
             <header className="ws-header">
-                <button
-                    type="button"
-                    className="ws-back-board"
-                    onClick={backToBoard}
-                    title="Back to the whiteboard"
-                >
-                    <ArrowLeft size={15} />
-                    <span>Board</span>
-                </button>
-                <ProjectSwitcher current={project} onToast={showToast} />
+                <div className="ws-header-left">
+                    <HeaderLeftIsland />
+                    <ProjectSwitcher current={project} onToast={showToast} />
+                </div>
                 <nav className="ws-tabs" aria-label="Workspace pages">
+                    <a
+                        href="/"
+                        className="ws-tab"
+                        title="Back to the whiteboard"
+                        onClick={(e) => {
+                            if (
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.button !== 0
+                            )
+                                return;
+                            e.preventDefault();
+                            backToBoard();
+                        }}
+                    >
+                        <Shapes size={15} />
+                        <span>Whiteboard</span>
+                    </a>
                     {WORKSPACE_SECTIONS.map((s) => (
                         <a
                             key={s.id}

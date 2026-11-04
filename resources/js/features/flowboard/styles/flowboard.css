@@ -7501,3 +7501,336 @@ body:has(.app-container) {
         padding: 0 9px;
     }
 }
+
+/* ==========================================================================
+   Workspace layout (Docs, Tasks, Meeting notes): the board's floating header
+   and floating panels. Overrides the earlier ws-* layout rules.
+   ========================================================================== */
+
+.ws-root {
+    position: relative;
+    background: var(--bg-app);
+}
+
+/* --- Floating header: brand / project · section switcher · sync + account */
+.ws-header {
+    position: absolute;
+    top: var(--topbar-inset);
+    left: var(--topbar-inset);
+    right: var(--topbar-inset);
+    z-index: 60;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    height: var(--topbar-h);
+    padding: 0 8px 0 14px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 24px -8px rgba(15, 23, 42, 0.14);
+}
+
+.ws-header-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ws-header-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Project: the second crumb, same weight as the board name on the board page */
+.ws-project-btn {
+    height: 30px;
+    max-width: 240px;
+    padding: 0 9px;
+    gap: 6px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 13.5px;
+    transition: background-color 0.12s ease;
+}
+
+.ws-project-btn:hover {
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.ws-project-btn > svg:first-child {
+    color: #94a3b8;
+}
+
+.ws-project-btn > svg:last-child {
+    color: #94a3b8;
+}
+
+.ws-project-label {
+    display: none;
+}
+
+.ws-project-name {
+    font-weight: 600;
+}
+
+.ws-header .ws-project-menu {
+    top: calc(100% + 10px);
+    left: 0;
+    transform: none;
+}
+
+/* Section switcher: a segmented control */
+.ws-tabs {
+    flex: none;
+    gap: 2px;
+    padding: 3px;
+    background: rgba(15, 23, 42, 0.05);
+    border-radius: 10px;
+    overflow: visible;
+}
+
+.ws-tab {
+    height: 30px;
+    padding: 0 12px;
+    gap: 6px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+    transition:
+        background-color 0.12s ease,
+        color 0.12s ease;
+}
+
+.ws-tab svg {
+    color: #94a3b8;
+}
+
+.ws-tab:hover {
+    background: rgba(255, 255, 255, 0.7);
+    color: #0f172a;
+}
+
+.ws-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    border: none;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.ws-tab.active svg {
+    color: var(--primary);
+}
+
+/* Sync status: quiet text, coloured icon */
+.ws-sync-note,
+.ws-sync-note.signed-out {
+    height: 30px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+}
+
+.ws-sync-note svg {
+    color: #22c55e;
+}
+
+.ws-sync-note.signed-out svg {
+    color: #f59e0b;
+}
+
+.ws-sync-note.signed-out:hover {
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.ws-header .island-action-btn {
+    height: 30px;
+    padding: 0 9px;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+}
+
+.ws-header .island-action-btn:hover {
+    background: rgba(15, 23, 42, 0.05);
+    color: #0f172a;
+    border-color: transparent;
+    transform: none;
+}
+
+.ws-header .island-btn-icon {
+    color: #64748b;
+}
+
+/* --- Content: floating panels below the header ------------------------ */
+.ws-content {
+    gap: 12px;
+    padding: calc(var(--topbar-bottom) + 12px) var(--topbar-inset)
+        var(--topbar-inset);
+}
+
+.ws-notes,
+.ws-tasks {
+    gap: 12px;
+    min-height: 0;
+}
+
+.ws-list,
+.ws-page,
+.ws-notes-empty,
+.ws-board-wrap,
+.ws-task-detail {
+    background: var(--chrome-bg);
+    border: 1px solid var(--chrome-border);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    min-height: 0;
+}
+
+.ws-list {
+    width: 280px;
+    overflow: hidden;
+}
+
+.ws-list-head {
+    padding: 10px;
+    border-bottom-color: #f1f5f9;
+}
+
+.ws-list-items {
+    padding: 6px;
+}
+
+.ws-list-item {
+    border-radius: 8px;
+}
+
+.ws-list-item:hover {
+    background: #f8fafc;
+}
+
+.ws-list-item.active {
+    background: #eff6ff;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.ws-page {
+    padding: 18px 22px 16px;
+}
+
+.ws-notes-empty {
+    flex: 1;
+}
+
+/* Tasks: toolbar and columns share one panel; the detail is its own panel */
+.ws-board-wrap {
+    overflow: hidden;
+}
+
+.ws-tasks-toolbar {
+    padding: 10px 12px;
+    border-bottom-color: #f1f5f9;
+}
+
+.ws-board {
+    padding: 12px;
+    background: transparent;
+}
+
+.ws-column {
+    background: #f8fafc;
+    border-color: #eef2f6;
+}
+
+.ws-task-detail {
+    width: 420px;
+    overflow: hidden;
+}
+
+/* Search and primary buttons: same compact sizes as the header */
+.ws-search,
+.ws-new-btn {
+    height: 32px;
+    border-radius: 8px;
+}
+
+.ws-new-btn {
+    font-weight: 600;
+}
+
+/* --- Narrower screens ------------------------------------------------- */
+@media (max-width: 1100px) {
+    .ws-tab span,
+    .ws-sync-note span {
+        display: none;
+    }
+    .ws-tab {
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .ws-task-detail {
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    /* Phones: brand / project and account on top, the switcher below */
+    .ws-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 44px 44px;
+        row-gap: 0;
+        padding: 0 8px;
+    }
+    .ws-header-left {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .ws-header-right {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .ws-tabs {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+    .ws-tab {
+        flex: 1;
+        justify-content: center;
+    }
+    .ws-header .topbar-brand-name,
+    .ws-header .topbar-saved-dot,
+    .ws-header .island-action-btn > span {
+        display: none;
+    }
+    .ws-list {
+        width: 100%;
+    }
+}
