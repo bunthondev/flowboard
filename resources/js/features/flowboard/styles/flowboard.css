@@ -118,6 +118,12 @@ body,
    App Shell & Layout
    ========================================================================== */
 
+/* Board page: no swipe Back / Forward or rubber-band when a trackpad pan overshoots */
+html:has(.app-container),
+body:has(.app-container) {
+    overscroll-behavior: none;
+}
+
 .app-container {
     position: relative;
     width: 100vw;

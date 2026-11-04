@@ -1,4 +1,10 @@
-import React, { useRef, useState, useCallback, useMemo } from 'react';
+import React, {
+    useRef,
+    useState,
+    useCallback,
+    useMemo,
+    useEffect,
+} from 'react';
 import type {
     BoardElement,
     ToolType,
@@ -121,6 +127,17 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const st = useStyleSpec();
+
+    // Wheel and trackpad gestures belong to the canvas (pan / zoom). React's onWheel is passive, so it
+    // can't stop the browser; this listener does, which keeps a sideways two-finger swipe from going
+    // Back / Forward and ctrl+wheel (pinch) from zooming the whole page.
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const stop = (e: WheelEvent) => e.preventDefault();
+        el.addEventListener('wheel', stop, { passive: false });
+        return () => el.removeEventListener('wheel', stop);
+    }, []);
 
     // Internal state fallback if selectedIds not provided externally
     const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>(

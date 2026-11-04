@@ -21,9 +21,9 @@ export const usePanZoom = (
         [containerRef, viewTransform],
     );
 
-    // Wheel zoom handling
+    // Wheel zoom handling (the browser default is stopped by a native listener in WhiteboardCanvas:
+    // React's wheel listener is passive, so preventDefault here would be ignored)
     const handleWheel = (e: React.WheelEvent) => {
-        e.preventDefault();
         if (!containerRef.current) return;
 
         if (e.ctrlKey || e.metaKey || e.altKey) {
