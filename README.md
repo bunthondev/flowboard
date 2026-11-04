@@ -6,6 +6,107 @@ Laravel 13 + Inertia 3 (React 19, TypeScript) + PostgreSQL + Laravel Reverb.
 It works without an account: everything is saved in the browser. Signed in, the workspace syncs to the
 account across devices. Anyone with a room link can edit (`/r/{code}`) or watch (`/s/{token}`) live, guests included.
 
+![The whiteboard with a sample flow](docs/screenshots/board.png)
+
+## Features
+
+Screenshots use sample content. They live in `docs/screenshots/`.
+
+### Whiteboard
+
+**Drawing tools.** The rail on the left holds select, pan, pen / highlighter / eraser, flow cards, flowchart
+shapes, step badges, arrows, branch splits, text, text diagrams, artboards and images.
+
+| Flowchart shapes (searchable, 120+)            | Pen, highlighter, eraser                   |
+| ---------------------------------------------- | ------------------------------------------ |
+| ![Shape menu](docs/screenshots/shape-menu.png) | ![Pen menu](docs/screenshots/pen-menu.png) |
+
+**Styling and editing.** Selecting an element shows a style bar at the bottom: colour, fill, order, lock,
+edit, copy, duplicate and delete. Right-click opens the same actions plus _Add connected node_,
+_Save as template_ and _Zoom to selection_.
+
+| Style bar and colour picker                        | Context menu                                       |
+| -------------------------------------------------- | -------------------------------------------------- |
+| ![Colour picker](docs/screenshots/style-color.png) | ![Context menu](docs/screenshots/context-menu.png) |
+
+**Multi-select.** Select several elements to align, distribute, group, restyle connectors, or drag a corner
+handle to scale them together. Connectors stay attached as you move or resize.
+
+![Scaling a multi-selection](docs/screenshots/multi-select-scale.png)
+
+**Templates.** 53 templates in nine categories (process, software, data, product & UX, planning,
+team & business, strategy, learning), plus your own saved selections.
+
+![Template gallery](docs/screenshots/templates.png)
+
+| Cloud infrastructure                                         | Swimlane process                                            |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| ![Cloud infrastructure](docs/screenshots/template-cloud.png) | ![Swimlane process](docs/screenshots/template-swimlane.png) |
+
+**Diagrams from text.** _From text_ turns `A -> B -> C` lines, an outline or Mermaid code (flowchart,
+sequence, state, ER, class, mindmap) into editable shapes and arrows. _Copy prompt_ gives you a prompt to ask
+an AI for the Mermaid code.
+
+| Mermaid code                                 | Result on the board                                        |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| ![From text](docs/screenshots/from-text.png) | ![Inserted diagram](docs/screenshots/from-text-result.png) |
+
+The **text diagram** tool on the rail writes a flow, mind map, table, notes or page layout in place, with a live
+preview:
+
+![Text diagram drawer](docs/screenshots/text-diagram.png)
+
+**Auto-layout.** _Layout_ arranges connected nodes top to bottom or left to right (Shift+L).
+
+![Layout menu](docs/screenshots/auto-layout.png)
+
+**Presenting and exporting.** _Present_ walks through the numbered steps one at a time. _Export_ saves the view
+or all content as PNG (1x–4x) or SVG with embedded fonts, saves and opens the project as JSON, and imports
+artboards.
+
+| Presentation walkthrough                           | Export menu                                      |
+| -------------------------------------------------- | ------------------------------------------------ |
+| ![Presentation](docs/screenshots/presentation.png) | ![Export menu](docs/screenshots/export-menu.png) |
+
+**Boards and sharing.** Keep several boards per project and switch between them from the header. _Share_ shows
+the network URL for other devices and creates a shared room; anyone with the link edits live, or watches with
+the view-only link.
+
+| Board switcher                                         | Share dialog                                       |
+| ------------------------------------------------------ | -------------------------------------------------- |
+| ![Board switcher](docs/screenshots/board-switcher.png) | ![Share dialog](docs/screenshots/share-dialog.png) |
+
+**Keyboard shortcuts.** Press `?` for the full list.
+
+![Keyboard shortcuts](docs/screenshots/shortcuts.png)
+
+**Phones and small windows.** The header wraps to two rows and the labels collapse to icons.
+
+<img src="docs/screenshots/phone-board.png" alt="Whiteboard at phone width" width="260">
+
+### Workspace: Docs, Tasks, Meeting notes
+
+The header switches between the whiteboard and the workspace pages of the current project.
+
+**Docs.** Markdown documents with write, split and preview modes, a formatting toolbar and file attachments.
+Start blank or from a template (technical design, RFC, ADR, PRD, runbook, postmortem…).
+
+| Doc templates                                         | Editing a doc                     |
+| ----------------------------------------------------- | --------------------------------- |
+| ![Doc templates](docs/screenshots/docs-templates.png) | ![Doc](docs/screenshots/docs.png) |
+
+**Tasks.** A board with To do, In progress, In review and Done columns; drag cards between them. A task has a
+status, a Markdown description, acceptance criteria and attachments.
+
+| Task board                           | Task detail                                      |
+| ------------------------------------ | ------------------------------------------------ |
+| ![Tasks](docs/screenshots/tasks.png) | ![Task detail](docs/screenshots/task-detail.png) |
+
+**Meeting notes.** Markdown notes with templates for general meetings, standups, sprint planning,
+retrospectives, 1:1s, client meetings and project kickoffs.
+
+![Meeting notes](docs/screenshots/meetings.png)
+
 ## Requirements
 
 - PHP 8.3+ with `pdo_pgsql`
