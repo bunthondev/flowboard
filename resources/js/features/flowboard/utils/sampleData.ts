@@ -1,0 +1,125 @@
+import type { BoardElement } from '../types/board';
+
+// Generic example flow shown on first load and by the "Sample" button.
+export const SAMPLE_WHITEBOARD_ELEMENTS: BoardElement[] = [
+    {
+        id: 'title-order',
+        type: 'text',
+        x: 100,
+        y: 60,
+        text: 'Order Fulfilment',
+        fontSize: 28,
+        color: '#059669',
+        fontFamily: 'Caveat',
+        isHeading: true,
+        isUnderlined: true,
+    },
+
+    // Step 1: customer places an order
+    {
+        id: 'card-order',
+        type: 'card',
+        x: 100,
+        y: 140,
+        width: 240,
+        height: 150,
+        title: 'Customer Order',
+        bullets: ['- Browse catalog', '- Add to cart', '- Pay online'],
+        stepNumber: 1,
+        color: '#2563eb',
+        fontFamily: 'Caveat',
+        bgFill: 'rgba(239, 246, 255, 0.7)',
+    },
+    {
+        id: 'arrow-order-process',
+        type: 'arrow',
+        startPoint: { x: 340, y: 215 },
+        endPoint: { x: 420, y: 215 },
+        startAttachment: { elementId: 'card-order', side: 'right' },
+        endAttachment: { elementId: 'card-process', side: 'left' },
+        color: '#d92626',
+        strokeWidth: 2.5,
+        style: 'straight',
+    },
+
+    // Step 2: order is checked and confirmed
+    {
+        id: 'card-process',
+        type: 'card',
+        x: 420,
+        y: 140,
+        width: 240,
+        height: 150,
+        title: 'Processing',
+        bullets: ['- Verify payment', '- Check stock', '- Confirm order'],
+        stepNumber: 2,
+        color: '#d92626',
+        fontFamily: 'Caveat',
+        bgFill: 'rgba(254, 242, 242, 0.6)',
+    },
+    {
+        id: 'arrow-process-warehouse',
+        type: 'arrow',
+        startPoint: { x: 660, y: 215 },
+        endPoint: { x: 740, y: 215 },
+        startAttachment: { elementId: 'card-process', side: 'right' },
+        endAttachment: { elementId: 'card-warehouse', side: 'left' },
+        color: '#d92626',
+        strokeWidth: 2.5,
+        style: 'straight',
+    },
+
+    // Step 3: warehouse prepares the parcel
+    {
+        id: 'card-warehouse',
+        type: 'card',
+        x: 740,
+        y: 140,
+        width: 240,
+        height: 150,
+        title: 'Warehouse',
+        bullets: ['- Pick items', '- Pack parcel', '- Print label'],
+        stepNumber: 3,
+        color: '#d92626',
+        fontFamily: 'Caveat',
+        bgFill: 'rgba(254, 242, 242, 0.6)',
+    },
+    {
+        id: 'branch-warehouse',
+        type: 'branch',
+        startPoint: { x: 860, y: 290 },
+        endPoint: { x: 780, y: 380 },
+        branchTargets: [
+            { x: 780, y: 380 }, // Delivered
+            { x: 960, y: 380 }, // Returned
+        ],
+        startAttachment: { elementId: 'card-warehouse', side: 'bottom' },
+        branchTargetAttachments: [
+            { elementId: 'text-delivered', side: 'top' },
+            { elementId: 'text-returned', side: 'top' },
+        ],
+        color: '#d92626',
+        strokeWidth: 2.5,
+        style: 'branch-split',
+    },
+    {
+        id: 'text-delivered',
+        type: 'text',
+        x: 710,
+        y: 380,
+        text: 'Delivered',
+        fontSize: 24,
+        color: '#059669',
+        fontFamily: 'Caveat',
+    },
+    {
+        id: 'text-returned',
+        type: 'text',
+        x: 900,
+        y: 380,
+        text: 'Returned',
+        fontSize: 24,
+        color: '#d92626',
+        fontFamily: 'Caveat',
+    },
+];
