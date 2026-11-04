@@ -3248,9 +3248,8 @@ body,
 /* View-only (shared read-only link): hide every editing control, keep pan/zoom/export/present */
 .view-only .floating-tools-card,
 .view-only .floating-style-card,
-.view-only .header-left-island .order-dropdown-container,
-.view-only .header-right-island > .island-icon-btn,
-.view-only .header-right-island > .island-divider:last-of-type {
+.view-only .topbar-history,
+.view-only .topbar-history + .topbar-divider {
     display: none;
 }
 
@@ -3351,15 +3350,6 @@ body,
 .floating-style-card.is-selection .align-popover-menu {
     top: auto;
     bottom: calc(100% + 8px);
-}
-
-/* Narrow screens: board island buttons go icon-only too */
-@media (max-width: 1280px) {
-    .boards-island > .island-action-btn > span,
-    .boards-island .order-dropdown-container .island-action-btn > span,
-    .header-left-island .island-action-btn > span {
-        display: none;
-    }
 }
 
 /* ==========================================================================
@@ -4472,10 +4462,6 @@ body,
     margin-top: 5px;
     font-size: 11px;
     color: #64748b;
-}
-/* An open Export menu must sit above the Sign in / Share bar below it */
-.header-right-island:has(.export-menu-dropdown) {
-    z-index: 60;
 }
 /* Solid menu so the bars behind it don't show through */
 .export-menu-dropdown {
@@ -7042,4 +7028,415 @@ body,
     padding: 10px;
     font-size: 12.5px;
     color: #94a3b8;
+}
+
+/* ==========================================================================
+   Board layout: top app bar, left tool rail, style bar and zoom dock.
+   Overrides the earlier floating-island rules.
+   ========================================================================== */
+
+:root {
+    --topbar-h: 56px;
+    --chrome-bg: #ffffff;
+    --chrome-border: #e5e7eb;
+    --chrome-hover: #f1f5f9;
+    --chrome-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -4px rgba(15, 23, 42, 0.1);
+}
+
+/* --- Top app bar ------------------------------------------------------- */
+.board-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--topbar-h);
+    padding: 0 12px 0 16px;
+    background: var(--chrome-bg);
+    border-bottom: 1px solid var(--chrome-border);
+    pointer-events: auto;
+}
+
+.topbar-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.topbar-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+.topbar-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 20px;
+    margin: 0 6px;
+    background: var(--chrome-border);
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    height: 24px;
+    padding-right: 16px;
+    margin-right: 6px;
+    border-right: 1px solid var(--chrome-border);
+    user-select: none;
+}
+
+.topbar-logo {
+    display: grid;
+    grid-template-columns: repeat(3, 6px);
+    gap: 3px;
+}
+
+.topbar-logo .brand-dot {
+    width: 6px;
+    height: 6px;
+}
+
+.topbar-brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+}
+
+.topbar-saved-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+/* Buttons in the bar: quiet until hovered */
+.board-topbar .island-action-btn,
+.topbar-board-btn {
+    height: 34px;
+    padding: 0 11px;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.board-topbar .island-action-btn:hover,
+.board-topbar .island-action-btn.active,
+.topbar-board-btn:hover,
+.topbar-board-btn.active {
+    background: var(--chrome-hover);
+    color: #0f172a;
+    border-color: transparent;
+    transform: none;
+}
+
+.board-topbar .island-btn-icon {
+    color: #64748b;
+}
+
+.board-topbar .island-icon-btn {
+    width: 34px;
+    height: 34px;
+    color: #475569;
+}
+
+.board-topbar .island-icon-btn:hover:not(:disabled) {
+    background: var(--chrome-hover);
+}
+
+.topbar-board-btn {
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.topbar-board-btn .boards-current-name {
+    max-width: 200px;
+}
+
+.topbar-board-btn svg {
+    color: #64748b;
+}
+
+/* Export: outlined secondary; Share: the one primary action */
+.board-topbar .export-pill-btn {
+    background: #ffffff;
+    border-color: var(--chrome-border);
+    color: #0f172a;
+}
+
+.board-topbar .export-pill-btn:hover,
+.board-topbar .export-pill-btn.active {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.board-topbar .topbar-share-btn {
+    margin-left: 4px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.board-topbar .topbar-share-btn .island-btn-icon {
+    color: #ffffff;
+}
+
+.board-topbar .topbar-share-btn:hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+}
+
+.topbar-room .presence-stack {
+    margin-right: 6px;
+}
+
+.topbar-room .view-only-badge {
+    margin-right: 6px;
+}
+
+.board-topbar .boards-menu,
+.board-topbar .export-menu-dropdown {
+    background: #ffffff;
+    border-color: var(--chrome-border);
+}
+
+/* --- Left tool rail ----------------------------------------------------- */
+.floating-tools-card {
+    top: calc(50% + var(--topbar-h) / 2);
+    left: 12px;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 2px;
+    width: 48px;
+    height: auto;
+    padding: 5px;
+    background: var(--chrome-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--chrome-border);
+    border-radius: 12px;
+    box-shadow: var(--chrome-shadow);
+}
+
+.floating-tools-card .tool-section {
+    flex-direction: column;
+    gap: 2px;
+}
+
+.floating-tools-card .tool-divider {
+    width: 24px;
+    height: 1px;
+    margin: 4px 0;
+    background: var(--chrome-border);
+}
+
+.floating-tools-card .tool-btn,
+.floating-tools-card .shape-split-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    color: #475569;
+}
+
+.floating-tools-card .tool-btn:hover,
+.floating-tools-card .shape-split-btn:hover {
+    background: var(--chrome-hover);
+    color: #0f172a;
+    transform: none;
+}
+
+.floating-tools-card .tool-btn.active,
+.floating-tools-card .shape-split-btn.active {
+    background: var(--primary);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.floating-tools-card .tool-btn.active .step-tool-badge {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Split tools: the icon fills the button, the menu trigger is a small corner mark */
+.floating-tools-card .shape-split-btn {
+    position: relative;
+    justify-content: center;
+}
+
+.floating-tools-card .shape-main-btn {
+    width: 36px;
+    height: 36px;
+}
+
+.floating-tools-card .shape-split-btn.active .shape-main-btn,
+.floating-tools-card .shape-split-btn.active .shape-arrow-btn {
+    color: #ffffff;
+}
+
+.floating-tools-card .shape-arrow-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #94a3b8;
+}
+
+.floating-tools-card .shape-arrow-btn svg {
+    width: 9px;
+    height: 9px;
+    transform: rotate(-45deg);
+}
+
+.floating-tools-card .shape-arrow-btn:hover,
+.floating-tools-card .shape-arrow-btn.open {
+    background: rgba(37, 99, 235, 0.14);
+    color: var(--primary);
+}
+
+.floating-tools-card .shape-split-btn.active .shape-arrow-btn:hover,
+.floating-tools-card .shape-split-btn.active .shape-arrow-btn.open {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+/* Tool menus open to the right of the rail */
+.floating-tools-card .tool-split-popover {
+    top: -6px;
+    left: calc(100% + 14px);
+    transform: none;
+}
+
+.floating-tools-card .flow-shape-menu-popover {
+    top: 50%;
+    left: calc(100% + 14px);
+    transform: translateY(-50%);
+}
+
+/* --- Style bar (under the top bar) and selection bar (bottom) ---------- */
+.floating-style-card {
+    top: calc(var(--topbar-h) + 12px);
+    height: 44px;
+    padding: 3px 8px;
+    background: var(--chrome-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--chrome-border);
+    border-radius: 12px;
+    box-shadow: var(--chrome-shadow);
+}
+
+.floating-style-card.is-selection {
+    border-radius: 12px;
+    box-shadow: var(--chrome-shadow);
+}
+
+/* --- Zoom dock ---------------------------------------------------------- */
+.bottom-nav-controls {
+    right: 16px;
+    bottom: 16px;
+    gap: 2px;
+    padding: 4px;
+    background: var(--chrome-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--chrome-border);
+    border-radius: 12px;
+    box-shadow: var(--chrome-shadow);
+}
+
+.bottom-nav-controls .icon-btn.small {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+.bottom-nav-controls .zoom-text {
+    min-width: 48px;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.flow-text-drawer {
+    top: calc(var(--topbar-h) + 12px);
+}
+
+/* --- Narrower screens ------------------------------------------------- */
+@media (max-width: 1200px) {
+    .topbar-boards .island-action-btn > span,
+    .topbar-output .island-action-btn:not(.export-pill-btn) > span {
+        display: none;
+    }
+    .board-topbar .island-action-btn {
+        padding: 0 9px;
+    }
+}
+
+@media (max-width: 760px) {
+    /* Phones: the bar wraps into two rows (board on top, actions below) */
+    :root {
+        --topbar-h: 96px;
+    }
+    .board-topbar {
+        flex-wrap: wrap;
+        align-content: stretch;
+        row-gap: 0;
+        padding: 0 8px;
+    }
+    .topbar-section {
+        height: 48px;
+    }
+    .topbar-section:last-child {
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--chrome-border);
+    }
+    .topbar-brand-name,
+    .topbar-saved-dot,
+    .boards-count,
+    .board-topbar .island-action-btn > span {
+        display: none;
+    }
+    .topbar-brand {
+        padding-right: 10px;
+        margin-right: 0;
+    }
+    .topbar-board-btn .boards-current-name {
+        max-width: 120px;
+    }
+    .topbar-divider {
+        margin: 0 2px;
+    }
+    .board-topbar .topbar-share-btn {
+        margin-left: 0;
+    }
 }

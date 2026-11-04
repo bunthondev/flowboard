@@ -49,17 +49,17 @@ export const BoardSwitcher: React.FC<BoardSwitcherProps> = ({
     };
 
     return (
-        <div className="header-island boards-island" ref={ref}>
+        <div className="topbar-group topbar-boards" ref={ref}>
             <button
                 type="button"
-                className={`island-action-btn ${open ? 'active' : ''}`}
+                className={`topbar-board-btn ${open ? 'active' : ''}`}
                 onClick={() => setOpen((o) => !o)}
                 title="Switch board"
                 aria-expanded={open}
             >
                 <span className="boards-current-name">{current?.name}</span>
                 <span className="boards-count">{boards.length}</span>
-                <ChevronDown size={11} />
+                <ChevronDown size={14} />
             </button>
 
             {open && (
@@ -156,6 +156,7 @@ export const BoardSwitcher: React.FC<BoardSwitcherProps> = ({
                     )}
                 </div>
             )}
+            {!readOnly && children && <span className="topbar-divider" />}
             {children}
         </div>
     );

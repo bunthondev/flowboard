@@ -3434,7 +3434,7 @@ export const App: React.FC = () => {
 
     return (
         <div className={`app-container ${readOnly ? 'view-only' : ''}`}>
-            {/* Top and Floating Toolbars */}
+            {/* Top bar, tool rail and floating controls */}
             <Toolbar
                 activeTool={readOnly ? 'pan' : activeTool}
                 setActiveTool={readOnly ? noopSetTool : setActiveTool}
@@ -3522,55 +3522,64 @@ export const App: React.FC = () => {
                 onOpenElementEditor={() =>
                     selectedElement && setEditingElement(selectedElement)
                 }
+
+                boardControls={
+                    <BoardSwitcher
+                        boards={liveBoards}
+                        currentId={currentBoardId}
+                        readOnly={readOnly}
+                        onSwitch={handleSwitchBoard}
+                        onCreate={handleCreateBoard}
+                        onRename={handleRenameBoard}
+                        onDuplicate={handleDuplicateBoard}
+                        onDelete={handleDeleteBoard}
+                    >
+                        {!readOnly && (
+                            <button
+                                type="button"
+                                className="island-action-btn"
+                                onClick={() => setTemplateGallery('insert')}
+                                title="Templates"
+                            >
+                                <LayoutTemplate
+                                    size={14}
+                                    className="island-btn-icon"
+                                />
+                                <span>Templates</span>
+                            </button>
+                        )}
+                        {!readOnly && (
+                            <button
+                                type="button"
+                                className="island-action-btn"
+                                onClick={() => setShowMermaid(true)}
+                                title="Diagram from text: type A -> B -> C, an outline, or paste Mermaid"
+                            >
+                                <Wand2 size={14} className="island-btn-icon" />
+                                <span>From text</span>
+                            </button>
+                        )}
+                        {!readOnly && (
+                            <LayoutMenu onLayout={handleAutoLayout} />
+                        )}
+                    </BoardSwitcher>
+                }
+                roomControls={
+                    <RoomBar
+                        inRoom={inRoom}
+                        viewOnly={readOnly}
+                        status={room.status}
+                        peers={room.peers}
+                        you={room.you}
+                        onShare={() => setShowShare(true)}
+                        account={auth.user?.username ?? null}
+                        onAccount={() => setShowAuth(true)}
+                        onOpenSection={handleOpenSection}
+                    />
+                }
             />
 
             {/* Main Interactive Whiteboard Canvas */}
-            <BoardSwitcher
-                boards={liveBoards}
-                currentId={currentBoardId}
-                readOnly={readOnly}
-                onSwitch={handleSwitchBoard}
-                onCreate={handleCreateBoard}
-                onRename={handleRenameBoard}
-                onDuplicate={handleDuplicateBoard}
-                onDelete={handleDeleteBoard}
-            >
-                {!readOnly && (
-                    <button
-                        type="button"
-                        className="island-action-btn"
-                        onClick={() => setTemplateGallery('insert')}
-                        title="Templates"
-                    >
-                        <LayoutTemplate size={14} className="island-btn-icon" />
-                        <span>Templates</span>
-                    </button>
-                )}
-                {!readOnly && (
-                    <button
-                        type="button"
-                        className="island-action-btn"
-                        onClick={() => setShowMermaid(true)}
-                        title="Diagram from text: type A -> B -> C, an outline, or paste Mermaid"
-                    >
-                        <Wand2 size={14} className="island-btn-icon" />
-                        <span>From text</span>
-                    </button>
-                )}
-                {!readOnly && <LayoutMenu onLayout={handleAutoLayout} />}
-            </BoardSwitcher>
-            <RoomBar
-                inRoom={inRoom}
-                viewOnly={readOnly}
-                status={room.status}
-                peers={room.peers}
-                you={room.you}
-                onShare={() => setShowShare(true)}
-                account={auth.user?.username ?? null}
-                onAccount={() => setShowAuth(true)}
-                onOpenSection={handleOpenSection}
-            />
-
             <DiagramStyleContext.Provider value={diagramStyle}>
                 <WhiteboardCanvas
                     elements={elements}

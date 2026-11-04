@@ -31,7 +31,7 @@ export const RoomBar: React.FC<RoomBarProps> = ({
     onAccount,
     onOpenSection,
 }) => (
-    <div className="header-island room-island">
+    <div className="topbar-group topbar-room">
         {viewOnly && (
             <span
                 className="view-only-badge"
@@ -59,22 +59,22 @@ export const RoomBar: React.FC<RoomBarProps> = ({
                 )}
             </div>
         )}
-        <AccountMenu
-            account={account}
-            onAccount={onAccount}
-            onOpenSection={onOpenSection}
-        />
         <button
             type="button"
-            className="island-action-btn"
+            className="island-action-btn topbar-share-btn"
             onClick={onShare}
             title="Share this board"
         >
-            <Share2 size={13} className="island-btn-icon text-blue-500" />
+            <Share2 size={14} className="island-btn-icon" />
             <span>Share</span>
             {inRoom && (
                 <span className={`room-status-dot ${status}`} title={status} />
             )}
         </button>
+        <AccountMenu
+            account={account}
+            onAccount={onAccount}
+            onOpenSection={onOpenSection}
+        />
     </div>
 );

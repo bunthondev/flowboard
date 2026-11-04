@@ -107,6 +107,10 @@ interface ToolbarProps {
     onUpdateElementBgFill?: (bgFill: string) => void;
     onUpdateConnectorLabel?: (label: string) => void;
     onOpenElementEditor?: () => void;
+    /** Board switcher and board-level actions, shown in the top bar after the brand */
+    boardControls?: React.ReactNode;
+    /** Presence, share and account, shown at the right end of the top bar */
+    roomControls?: React.ReactNode;
 }
 
 export const Toolbar: React.FC<ToolbarProps> = ({
@@ -185,13 +189,41 @@ export const Toolbar: React.FC<ToolbarProps> = ({
     onUpdateElementBgFill,
     onUpdateConnectorLabel,
     onOpenElementEditor,
+    boardControls,
+    roomControls,
 }) => {
     return (
         <div className="toolbar-root">
-            {/* Top Left Floating Brand & Actions Island */}
-            <HeaderLeftIsland onStartPresentation={onStartPresentation} />
+            {/* Top app bar: brand and board on the left, history, export and sharing on the right */}
+            <header className="board-topbar">
+                <div className="topbar-section">
+                    <HeaderLeftIsland />
+                    {boardControls}
+                </div>
+                <div className="topbar-section">
+                    <HeaderRightIsland
+                        canUndo={canUndo}
+                        canRedo={canRedo}
+                        onUndo={onUndo}
+                        onRedo={onRedo}
+                        canPaste={canPaste}
+                        onPaste={onPaste}
+                        onClear={onClear}
+                        onStartPresentation={onStartPresentation}
+                        onExportPng={onExportPng}
+                        onImportMermaid={onImportMermaid}
+                        pngScale={pngScale}
+                        setPngScale={setPngScale}
+                        onExportSvg={onExportSvg}
+                        onExportJson={onExportJson}
+                        onImportJson={onImportJson}
+                        onImportArtboard={onImportArtboard}
+                    />
+                    {roomControls}
+                </div>
+            </header>
 
-            {/* Main Floating Tool Palette (Centered Top Dock) */}
+            {/* Drawing tools: vertical rail on the left edge */}
             <ToolPalette
                 activeTool={activeTool}
                 setActiveTool={setActiveTool}
@@ -206,25 +238,6 @@ export const Toolbar: React.FC<ToolbarProps> = ({
                 lineStyle={lineStyle}
                 setLineStyle={setLineStyle}
                 onInsertImage={onInsertImage}
-            />
-
-            {/* Top Right Floating Actions Island */}
-            <HeaderRightIsland
-                canUndo={canUndo}
-                canRedo={canRedo}
-                onUndo={onUndo}
-                onRedo={onRedo}
-                canPaste={canPaste}
-                onPaste={onPaste}
-                onClear={onClear}
-                onExportPng={onExportPng}
-                onImportMermaid={onImportMermaid}
-                pngScale={pngScale}
-                setPngScale={setPngScale}
-                onExportSvg={onExportSvg}
-                onExportJson={onExportJson}
-                onImportJson={onImportJson}
-                onImportArtboard={onImportArtboard}
             />
 
             {/* Floating Style & Contextual Inspector Bar */}

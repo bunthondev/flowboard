@@ -1,5 +1,5 @@
 import React from 'react';
-import { Undo2, Redo2, Trash2, ClipboardPaste } from 'lucide-react';
+import { Undo2, Redo2, Trash2, ClipboardPaste, Play } from 'lucide-react';
 import { ExportMenu } from './ExportMenu';
 
 interface HeaderRightIslandProps {
@@ -10,6 +10,7 @@ interface HeaderRightIslandProps {
     canPaste: boolean;
     onPaste: () => void;
     onClear: () => void;
+    onStartPresentation: () => void;
     onExportPng: (mode?: 'view' | 'content') => void;
     onImportMermaid?: () => void;
     pngScale: number;
@@ -20,6 +21,7 @@ interface HeaderRightIslandProps {
     onImportArtboard?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
+/** Top bar, right side: edit history, then Present and Export */
 export const HeaderRightIsland: React.FC<HeaderRightIslandProps> = ({
     canUndo,
     canRedo,
@@ -28,6 +30,7 @@ export const HeaderRightIsland: React.FC<HeaderRightIslandProps> = ({
     canPaste,
     onPaste,
     onClear,
+    onStartPresentation,
     onExportPng,
     onImportMermaid,
     pngScale,
@@ -38,60 +41,68 @@ export const HeaderRightIsland: React.FC<HeaderRightIslandProps> = ({
     onImportArtboard,
 }) => {
     return (
-        <div className="header-island header-right-island">
-            {/* Undo / Redo / Paste */}
-            <button
-                type="button"
-                className="island-icon-btn"
-                onClick={onUndo}
-                disabled={!canUndo}
-                title="Undo (Cmd+Z)"
-            >
-                <Undo2 size={15} />
-            </button>
-            <button
-                type="button"
-                className="island-icon-btn"
-                onClick={onRedo}
-                disabled={!canRedo}
-                title="Redo (Cmd+Y)"
-            >
-                <Redo2 size={15} />
-            </button>
-            <button
-                type="button"
-                className="island-icon-btn"
-                onClick={onPaste}
-                disabled={!canPaste}
-                title="Paste from clipboard (Cmd+V)"
-            >
-                <ClipboardPaste size={15} />
-            </button>
+        <>
+            <div className="topbar-group topbar-history">
+                <button
+                    type="button"
+                    className="island-icon-btn"
+                    onClick={onUndo}
+                    disabled={!canUndo}
+                    title="Undo (Cmd+Z)"
+                >
+                    <Undo2 size={16} />
+                </button>
+                <button
+                    type="button"
+                    className="island-icon-btn"
+                    onClick={onRedo}
+                    disabled={!canRedo}
+                    title="Redo (Cmd+Y)"
+                >
+                    <Redo2 size={16} />
+                </button>
+                <button
+                    type="button"
+                    className="island-icon-btn"
+                    onClick={onPaste}
+                    disabled={!canPaste}
+                    title="Paste from clipboard (Cmd+V)"
+                >
+                    <ClipboardPaste size={16} />
+                </button>
+                <button
+                    type="button"
+                    className="island-icon-btn btn-danger"
+                    onClick={onClear}
+                    title="Clear canvas"
+                >
+                    <Trash2 size={16} />
+                </button>
+            </div>
 
-            <div className="island-divider" />
+            <span className="topbar-divider" />
 
-            {/* Export Dropdown */}
-            <ExportMenu
-                onExportPng={onExportPng}
-                onImportMermaid={onImportMermaid}
-                pngScale={pngScale}
-                setPngScale={setPngScale}
-                onExportSvg={onExportSvg}
-                onExportJson={onExportJson}
-                onImportJson={onImportJson}
-                onImportArtboard={onImportArtboard}
-            />
-
-            <div className="island-divider" />
-
-            <button
-                type="button"
-                className="island-icon-btn btn-danger"
-                onClick={onClear}
-                title="Clear canvas"
-            >
-                <Trash2 size={15} />
-            </button>
-        </div>
+            <div className="topbar-group topbar-output">
+                <button
+                    type="button"
+                    className="island-action-btn"
+                    onClick={onStartPresentation}
+                    title="Step-by-step presentation walkthrough"
+                >
+                    <Play size={14} className="island-btn-icon" />
+                    <span>Present</span>
+                </button>
+                <ExportMenu
+                    onExportPng={onExportPng}
+                    onImportMermaid={onImportMermaid}
+                    pngScale={pngScale}
+                    setPngScale={setPngScale}
+                    onExportSvg={onExportSvg}
+                    onExportJson={onExportJson}
+                    onImportJson={onImportJson}
+                    onImportArtboard={onImportArtboard}
+                />
+            </div>
+        </>
     );
 };

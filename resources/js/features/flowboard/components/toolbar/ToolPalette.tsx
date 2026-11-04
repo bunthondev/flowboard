@@ -31,6 +31,31 @@ import {
 } from '../../utils/textDiagrams';
 import { TextModeIcon } from '../FlowTextInput';
 
+/**
+ * Keeps a menu opened beside the tool rail inside the window: it slides up when it would run past
+ * the bottom edge, and scrolls when it is taller than the space between the top bar and the bottom.
+ */
+function fitBesideRail(el: HTMLElement | null) {
+    if (!el) return;
+    const margin = 8;
+    el.style.translate = '';
+    el.style.maxHeight = '';
+    const rect = el.getBoundingClientRect();
+    const minTop =
+        (document.querySelector('.board-topbar')?.getBoundingClientRect()
+            .bottom ?? 0) + margin;
+    const maxBottom = window.innerHeight - margin;
+    const height = Math.min(rect.height, maxBottom - minTop);
+    if (height < rect.height) {
+        el.style.maxHeight = `${height}px`;
+        el.style.overflowY = 'auto';
+    }
+    let shift = 0;
+    if (rect.top + height > maxBottom) shift = maxBottom - (rect.top + height);
+    if (rect.top + shift < minTop) shift = minTop - rect.top;
+    el.style.translate = `0 ${shift}px`;
+}
+
 type DrawToolId = 'pen' | 'highlighter' | 'eraser';
 const DRAW_TOOLS: {
     id: DrawToolId;
@@ -109,6 +134,7 @@ const ToolSplit: React.FC<{
             </div>
             {open && (
                 <div
+                    ref={fitBesideRail}
                     className="tool-split-popover"
                     style={{ width }}
                     role="menu"
@@ -278,7 +304,10 @@ export const ToolPalette: React.FC<ToolPaletteProps> = ({
 
                     {/* Shape Menu Dropdown Popover */}
                     {showShapeMenu && (
-                        <div className="flow-shape-menu-popover">
+                        <div
+                            ref={fitBesideRail}
+                            className="flow-shape-menu-popover"
+                        >
                             <div className="shape-menu-popover-header">
                                 <span className="shape-menu-popover-title">
                                     Shapes
