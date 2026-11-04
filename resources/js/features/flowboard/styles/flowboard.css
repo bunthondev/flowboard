@@ -1355,10 +1355,6 @@ body,
    SVG Node Styles & Animations
    ========================================================================== */
 
-.flow-card-node {
-    transition: transform 0.08s ease-out;
-}
-
 .flow-card-node:hover {
     filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
 }
@@ -3356,10 +3352,10 @@ body,
    Connection Text (Middle of Arrow) & Arrow Editor Controls
    ========================================================================== */
 
+/* No transform transition: cards and labels are positioned by transform, so animating it makes them
+   trail the pointer (and their arrows) while dragging */
 .connector-label-node {
-    transition:
-        transform 0.15s ease,
-        filter 0.15s ease;
+    transition: filter 0.15s ease;
 }
 
 .connector-label-node:hover .connector-label-pill {
